@@ -17,6 +17,21 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 
+from diet_app import views
+
+from rest_framework.authtoken.views import ObtainAuthToken
+
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('register/',views.SignUpView.as_view()),
+    path('token/',ObtainAuthToken.as_view()),
+
+    path('profile/',views.UserProfileCreateView.as_view()),
+    path('profile/<int:pk>/',views.UserProfileRetrieveUpdateView.as_view()),
+    path('user/<int:pk>/',views.UserDetailView.as_view()),
+
+    path('foodlog/',views.FoodLogAddListView.as_view()),
+    path('foodlog/<int:pk>/',views.FoodLogRetrieveUpdateDestroyView.as_view()),
+
+    path('summary/',views.SummaryView.as_view()),
 ]

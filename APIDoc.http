@@ -1,0 +1,126 @@
+#api call for signup
+###
+POST http://127.0.0.1:8000/register/
+Content-Type: application/json
+
+{
+    "username":"python",
+    "email":"py@gmail.com",
+    "phone":"9776543210",
+    "password":"Password@123"
+}
+
+
+#api call for retrieving user detail
+###
+GET http://127.0.0.1:8000/user/2/
+Accept: application/json
+Authorization: Token c3f5bb283f808e495f929741d884b62acb162575
+
+
+#api call for creating/fetching token
+###
+POST http://127.0.0.1:8000/token/
+Content-Type: application/json
+
+{
+    "username":"py@gmail.com",
+    "password":"Password@123"
+}
+
+
+#-----------------userprofile--------------------
+
+#api call for creating user profile
+###
+POST http://127.0.0.1:8000/profile/
+Content-Type: application/json
+Authorization: Token c3f5bb283f808e495f929741d884b62acb162575
+
+{
+    "height":165,
+    "weight":72,
+    "age":32,
+    "gender":"male"
+}
+
+
+#api call for fetching user profile detail
+###
+GET http://127.0.0.1:8000/profile/1/
+Accept: application/json
+Authorization: Token c3f5bb283f808e495f929741d884b62acb162575
+
+
+#api call for updating user profile
+###
+PUT http://127.0.0.1:8000/profile/1/
+Content-Type: application/json
+Authorization: Token c3f5bb283f808e495f929741d884b62acb162575
+
+{
+    "height":165,
+    "weight":72,
+    "age":32
+}
+
+
+#-----------------foodlog--------------------
+
+#api call for adding foodlog
+###
+POST http://127.0.0.1:8000/foodlog/
+Content-Type: application/json
+Authorization: Token c3f5bb283f808e495f929741d884b62acb162575
+
+{
+    "name":"rice",
+    "meal_type":"lunch",
+    "calories":380,
+    "serving_size":"1 portion"
+}
+
+
+#api call for listing foodlogs
+###
+GET http://127.0.0.1:8000/foodlog/
+Accept: application/json
+Authorization: Token c3f5bb283f808e495f929741d884b62acb162575
+
+
+#api call for retrieving a foodlog
+###
+GET http://127.0.0.1:8000/foodlog/1/
+Accept: application/json
+Authorization: Token c3f5bb283f808e495f929741d884b62acb162575
+
+
+#api call for updating foodlog
+###
+PUT http://127.0.0.1:8000/foodlog/1/
+Content-Type: application/json
+Authorization: Token c3f5bb283f808e495f929741d884b62acb162575
+
+{
+  "name": "tea",
+  "meal_type": "snack",
+  "calories": 75,
+  "serving_size": "100ml",
+  "notes": null,
+  "picture": null,
+  "created_at": "2026-02-25T18:31:20.729491Z",
+  "owner": 2
+}
+
+
+#api call for deleting a foodlog
+###
+DELETE http://127.0.0.1:8000/foodlog/3/
+Authorization: Token c3f5bb283f808e495f929741d884b62acb162575
+
+
+#api call for daily summary
+###
+GET http://127.0.0.1:8000/summary/
+Accept: application/json
+Authorization: Token c3f5bb283f808e495f929741d884b62acb162575
